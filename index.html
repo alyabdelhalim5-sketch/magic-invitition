@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="You are cordially invited to witness the union of Layla & Omar — an unforgettable celebration of love, light, and magic." />
+  <meta property="og:title" content="Layla & Omar — A Magical Beginning" />
+  <meta property="og:description" content="Step through the gate. A once-in-a-lifetime story awaits." />
+  <meta property="og:type" content="website" />
+  <title>Layla &amp; Omar — A Magical Beginning</title>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FONTS
+  ═══════════════════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;500;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=Scheherazade+New:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CDN LIBRARIES
+  ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+
+  <!-- Three.js r165 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Lottie Web -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+  <!-- Matter.js Physics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="no-scroll">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       GLOBAL CANVAS LAYERS (WebGL + 2D particles)
+  ═══════════════════════════════════════════════════════════════ -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Global Fog Layers -->
+  <div class="fog-layer fog-1" aria-hidden="true"></div>
+  <div class="fog-layer fog-2" aria-hidden="true"></div>
+  <div class="fog-layer fog-3" aria-hidden="true"></div>
+
+  <!-- Cursor -->
+  <div class="cursor-orb" id="cursor-orb" aria-hidden="true">
+    <div class="cursor-inner"></div>
+    <div class="cursor-ring"></div>
+    <div class="cursor-glow"></div>
+  </div>
+
+  <!-- Audio Control -->
+  <button class="audio-toggle" id="audio-toggle" aria-label="Toggle Audio">
+    <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="audio-pulse"></span>
+  </button>
+
+  <!-- Navigation Dots -->
+  <nav class="page-nav" id="page-nav" aria-label="Section Navigation">
+    <button class="nav-dot active" data-page="0" aria-label="Intro"></button>
+    <button class="nav-dot" data-page="1" aria-label="Forest"></button>
+    <button class="nav-dot" data-page="2" aria-label="Countdown"></button>
+    <button class="nav-dot" data-page="3" aria-label="Verse"></button>
+    <button class="nav-dot" data-page="4" aria-label="Story"></button>
+    <button class="nav-dot" data-page="5" aria-label="Details"></button>
+    <button class="nav-dot" data-page="6" aria-label="Finale"></button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════════════════════════ -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <canvas id="loading-canvas" aria-hidden="true"></canvas>
+    <div class="loading-content">
+      <div class="loading-emblem" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="loading-rune">
+          <circle cx="100" cy="100" r="90" class="rune-ring rune-ring-outer"/>
+          <circle cx="100" cy="100" r="65" class="rune-ring rune-ring-mid"/>
+          <circle cx="100" cy="100" r="40" class="rune-ring rune-ring-inner"/>
+          <!-- Rune star -->
+          <polygon points="100,20 113,60 155,60 122,83 134,123 100,100 66,123 78,83 45,60 87,60" class="rune-star"/>
+          <!-- Decorative lines -->
+          <line x1="100" y1="10" x2="100" y2="30" class="rune-tick"/>
+          <line x1="100" y1="170" x2="100" y2="190" class="rune-tick"/>
+          <line x1="10" y1="100" x2="30" y2="100" class="rune-tick"/>
+          <line x1="170" y1="100" x2="190" y2="100" class="rune-tick"/>
+        </svg>
+        <div class="loading-glow-ring" aria-hidden="true"></div>
+      </div>
+      <p class="loading-text" id="loading-text">Weaving the magic…</p>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+        <div class="loading-bar-glow"></div>
+      </div>
+      <p class="loading-pct" id="loading-pct">0%</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN SCROLL CONTAINER (Lenis)
+  ═══════════════════════════════════════════════════════════════ -->
+  <main id="main-scroll" class="main-scroll">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 1 — THE GATE (INTRO)
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-intro" class="page page-intro" data-page="0">
+
+      <!-- Three.js forest background canvas (section-scoped) -->
+      <div class="scene-container" id="scene-intro" aria-hidden="true"></div>
+
+      <!-- Butterfly canvas -->
+      <canvas class="butterfly-canvas" id="butterfly-canvas-intro" aria-hidden="true"></canvas>
+
+      <!-- Volumetric light shafts -->
+      <div class="light-shafts" aria-hidden="true">
+        <div class="shaft shaft-1"></div>
+        <div class="shaft shaft-2"></div>
+        <div class="shaft shaft-3"></div>
+        <div class="shaft shaft-4"></div>
+        <div class="shaft shaft-5"></div>
+      </div>
+
+      <!-- Fog foreground -->
+      <div class="intro-fog-base" aria-hidden="true"></div>
+
+      <!-- THE MAGICAL GATE -->
+      <div class="gate-container" id="gate-container" aria-hidden="true">
+
+        <!-- Gate SVG -->
+        <svg class="gate-svg" id="gate-svg" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <!-- Gate gold gradient -->
+            <linearGradient id="gate-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5e27d"/>
+              <stop offset="25%" stop-color="#c8973a"/>
+              <stop offset="50%" stop-color="#f0d060"/>
+              <stop offset="75%" stop-color="#a0721a"/>
+              <stop offset="100%" stop-color="#f5e27d"/>
+            </linearGradient>
+            <!-- Rune glow gradient -->
+            <radialGradient id="rune-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a8f0ff" stop-opacity="0.9"/>
+              <stop offset="60%" stop-color="#5fd8f0" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#00a8d0" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Bloom filter -->
+            <filter id="gate-bloom" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+              <feColorMatrix in="blur" type="saturate" values="3" result="saturated"/>
+              <feMerge>
+                <feMergeNode in="saturated"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <!-- Rune blur -->
+            <filter id="rune-blur">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+            </filter>
+            <!-- Wood texture filter -->
+            <filter id="wood-texture">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="2"/>
+              <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <!-- Vine curve marker -->
+            <marker id="vine-leaf" markerWidth="10" markerHeight="10" refX="5" refY="5">
+              <ellipse cx="5" cy="5" rx="4" ry="2" fill="#2d6a2d" opacity="0.8"/>
+            </marker>
+          </defs>
+
+          <!-- ── GATE SHADOW ── -->
+          <ellipse cx="450" cy="1080" rx="360" ry="30" fill="#000" opacity="0.5" class="gate-shadow"/>
+
+          <!-- ── LEFT PILLAR ── -->
+          <g class="gate-pillar pillar-left" id="pillar-left">
+            <!-- Pillar body -->
+            <rect x="60" y="120" width="140" height="940" rx="8" fill="url(#gate-gold)" class="pillar-body"/>
+            <!-- Pillar stone texture overlay -->
+            <rect x="60" y="120" width="140" height="940" rx="8" fill="url(#gate-gold)" opacity="0.3" filter="url(#wood-texture)"/>
+            <!-- Pillar edge highlight -->
+            <rect x="60" y="120" width="12" height="940" rx="4" fill="#fff8d0" opacity="0.35"/>
+            <!-- Pillar carved sections -->
+            <rect x="70" y="130" width="120" height="40" rx="4" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.6"/>
+            <rect x="70" y="990" width="120" height="60" rx="4" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.6"/>
+            <!-- Capital top -->
+            <path d="M50,120 Q100,90 130,100 Q160,110 200,120 L200,150 L50,150 Z" fill="url(#gate-gold)"/>
+            <path d="M40,150 L220,150 L230,170 L30,170 Z" fill="url(#gate-gold)"/>
+            <!-- Capital ornament -->
+            <circle cx="130" cy="115" r="10" fill="#f0d060" class="pillar-gem"/>
+            <circle cx="130" cy="115" r="10" fill="#f0d060" filter="url(#rune-blur)" opacity="0.7"/>
+            <!-- Pillar base -->
+            <path d="M40,1060 L220,1060 L230,1080 L30,1080 Z" fill="url(#gate-gold)"/>
+            <rect x="30" y="1080" width="200" height="20" rx="4" fill="url(#gate-gold)"/>
+            <!-- Pillar rune slots (decorative carved runes) -->
+            <g class="pillar-runes" opacity="0.8">
+              <ellipse cx="130" cy="300" rx="30" ry="15" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <path d="M110,300 L130,285 L150,300 L130,315 Z" fill="none" stroke="#f0d060" stroke-width="1.2" class="pillar-rune-diamond"/>
+              <ellipse cx="130" cy="500" rx="30" ry="15" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <path d="M110,500 L150,500 M130,483 L130,517" stroke="#f0d060" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="130" cy="700" rx="30" ry="15" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <path d="M115,690 L145,690 L145,710 L115,710 Z" fill="none" stroke="#f0d060" stroke-width="1.2"/>
+              <ellipse cx="130" cy="850" rx="25" ry="12" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <circle cx="130" cy="850" r="6" fill="#f0d060" opacity="0.5" class="rune-dot"/>
+            </g>
+          </g>
+
+          <!-- ── RIGHT PILLAR (mirror) ── -->
+          <g class="gate-pillar pillar-right" id="pillar-right">
+            <rect x="700" y="120" width="140" height="940" rx="8" fill="url(#gate-gold)" class="pillar-body"/>
+            <rect x="700" y="120" width="140" height="940" rx="8" fill="url(#gate-gold)" opacity="0.3" filter="url(#wood-texture)"/>
+            <rect x="828" y="120" width="12" height="940" rx="4" fill="#fff8d0" opacity="0.35"/>
+            <rect x="710" y="130" width="120" height="40" rx="4" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.6"/>
+            <rect x="710" y="990" width="120" height="60" rx="4" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.6"/>
+            <path d="M700,120 Q730,90 770,100 Q800,110 860,120 L860,150 L700,150 Z" fill="url(#gate-gold)"/>
+            <path d="M670,150 L860,150 L870,170 L680,170 Z" fill="url(#gate-gold)"/>
+            <circle cx="770" cy="115" r="10" fill="#f0d060" class="pillar-gem"/>
+            <circle cx="770" cy="115" r="10" fill="#f0d060" filter="url(#rune-blur)" opacity="0.7"/>
+            <path d="M680,1060 L860,1060 L870,1080 L670,1080 Z" fill="url(#gate-gold)"/>
+            <rect x="670" y="1080" width="200" height="20" rx="4" fill="url(#gate-gold)"/>
+            <g class="pillar-runes" opacity="0.8">
+              <ellipse cx="770" cy="300" rx="30" ry="15" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <path d="M750,300 L770,285 L790,300 L770,315 Z" fill="none" stroke="#f0d060" stroke-width="1.2" class="pillar-rune-diamond"/>
+              <ellipse cx="770" cy="500" rx="30" ry="15" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <path d="M750,500 L790,500 M770,483 L770,517" stroke="#f0d060" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="770" cy="700" rx="30" ry="15" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <path d="M755,690 L785,690 L785,710 L755,710 Z" fill="none" stroke="#f0d060" stroke-width="1.2"/>
+              <ellipse cx="770" cy="850" rx="25" ry="12" fill="none" stroke="#f0d060" stroke-width="1.5" class="pillar-rune-slot"/>
+              <circle cx="770" cy="850" r="6" fill="#f0d060" opacity="0.5" class="rune-dot"/>
+            </g>
+          </g>
+
+          <!-- ── GATE ARCH ── -->
+          <g class="gate-arch" id="gate-arch">
+            <!-- Main arch frame -->
+            <path d="M200,170 L200,120 Q200,20 450,20 Q700,20 700,120 L700,170 Z" fill="url(#gate-gold)" class="arch-body"/>
+            <!-- Arch inner cutout -->
+            <path d="M225,170 L225,130 Q225,50 450,50 Q675,50 675,130 L675,170 Z" fill="#0a0a15"/>
+            <!-- Arch decorative border -->
+            <path d="M200,170 L200,120 Q200,20 450,20 Q700,20 700,120 L700,170" fill="none" stroke="#f5e27d" stroke-width="3" opacity="0.8"/>
+            <path d="M225,170 L225,130 Q225,50 450,50 Q675,50 675,130 L675,170" fill="none" stroke="#c8973a" stroke-width="1.5" opacity="0.6"/>
+
+            <!-- Arch keystone centerpiece -->
+            <path d="M420,20 Q450,10 480,20 L490,60 Q450,50 410,60 Z" fill="url(#gate-gold)"/>
+            <circle cx="450" cy="38" r="18" fill="#f0d060"/>
+            <circle cx="450" cy="38" r="12" fill="#fff8a0"/>
+            <circle cx="450" cy="38" r="18" fill="#f0d060" filter="url(#rune-blur)" opacity="0.8"/>
+            <!-- Keystone rune star -->
+            <polygon points="450,26 454,34 463,34 456,40 459,49 450,44 441,49 444,40 437,34 446,34" fill="#fff8d0" class="keystone-star"/>
+
+            <!-- Arch engravings (repeating pattern) -->
+            <g class="arch-engravings" fill="none" stroke="#c8973a" stroke-width="1.2" opacity="0.7">
+              <circle cx="340" cy="80" r="12"/>
+              <circle cx="340" cy="80" r="7"/>
+              <circle cx="560" cy="80" r="12"/>
+              <circle cx="560" cy="80" r="7"/>
+              <circle cx="280" cy="120" r="10"/>
+              <circle cx="620" cy="120" r="10"/>
+              <!-- Arch filigree lines -->
+              <path d="M240,165 Q280,140 340,130 Q390,120 420,110"/>
+              <path d="M660,165 Q620,140 560,130 Q510,120 480,110"/>
+            </g>
+          </g>
+
+          <!-- ── GATE DOORS ── -->
+          <g class="gate-doors" id="gate-doors">
+
+            <!-- Left Door -->
+            <g class="gate-door door-left" id="door-left">
+              <rect x="200" y="170" width="250" height="890" fill="#0d1520" class="door-body"/>
+              <!-- Door wood grain -->
+              <rect x="200" y="170" width="250" height="890" fill="url(#gate-gold)" opacity="0.08" filter="url(#wood-texture)"/>
+              <!-- Door frame -->
+              <rect x="200" y="170" width="250" height="890" fill="none" stroke="url(#gate-gold)" stroke-width="3"/>
+              <!-- Door panels -->
+              <rect x="218" y="190" width="214" height="180" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <rect x="218" y="390" width="214" height="220" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <rect x="218" y="630" width="214" height="180" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <rect x="218" y="830" width="214" height="200" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <!-- Door cross brace -->
+              <line x1="200" y1="170" x2="450" y2="1060" stroke="#c8973a" stroke-width="1" opacity="0.3"/>
+              <line x1="450" y1="170" x2="200" y2="1060" stroke="#c8973a" stroke-width="1" opacity="0.3"/>
+              <!-- Door circular medallion -->
+              <circle cx="325" cy="565" r="60" fill="none" stroke="#f0d060" stroke-width="2" class="door-medallion"/>
+              <circle cx="325" cy="565" r="45" fill="none" stroke="#c8973a" stroke-width="1.5"/>
+              <circle cx="325" cy="565" r="25" fill="#0d1520" stroke="#f0d060" stroke-width="1.5"/>
+              <polygon points="325,545 330,558 344,558 333,567 337,581 325,572 313,581 317,567 306,558 320,558" fill="#f0d060" class="door-star"/>
+              <!-- Door knocker ring -->
+              <circle cx="430" cy="580" r="16" fill="none" stroke="#f0d060" stroke-width="4" class="door-knocker"/>
+              <circle cx="430" cy="580" r="8" fill="#c8973a"/>
+            </g>
+
+            <!-- Right Door -->
+            <g class="gate-door door-right" id="door-right">
+              <rect x="450" y="170" width="250" height="890" fill="#0d1520" class="door-body"/>
+              <rect x="450" y="170" width="250" height="890" fill="url(#gate-gold)" opacity="0.08" filter="url(#wood-texture)"/>
+              <rect x="450" y="170" width="250" height="890" fill="none" stroke="url(#gate-gold)" stroke-width="3"/>
+              <!-- Door panels -->
+              <rect x="468" y="190" width="214" height="180" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <rect x="468" y="390" width="214" height="220" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <rect x="468" y="630" width="214" height="180" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <rect x="468" y="830" width="214" height="200" rx="6" fill="none" stroke="#c8973a" stroke-width="2" opacity="0.7" class="door-panel"/>
+              <line x1="450" y1="170" x2="700" y2="1060" stroke="#c8973a" stroke-width="1" opacity="0.3"/>
+              <line x1="700" y1="170" x2="450" y2="1060" stroke="#c8973a" stroke-width="1" opacity="0.3"/>
+              <!-- Door medallion -->
+              <circle cx="575" cy="565" r="60" fill="none" stroke="#f0d060" stroke-width="2" class="door-medallion"/>
+              <circle cx="575" cy="565" r="45" fill="none" stroke="#c8973a" stroke-width="1.5"/>
+              <circle cx="575" cy="565" r="25" fill="#0d1520" stroke="#f0d060" stroke-width="1.5"/>
+              <polygon points="575,545 580,558 594,558 583,567 587,581 575,572 563,581 567,567 556,558 570,558" fill="#f0d060" class="door-star"/>
+              <!-- Door knocker ring -->
+              <circle cx="470" cy="580" r="16" fill="none" stroke="#f0d060" stroke-width="4" class="door-knocker"/>
+              <circle cx="470" cy="580" r="8" fill="#c8973a"/>
+            </g>
+          </g>
+
+          <!-- ── VINES ── (animated via GSAP) -->
+          <g class="gate-vines" id="gate-vines" opacity="0.9">
+            <!-- Left vine main -->
+            <path id="vine-l1" d="M200,200 Q160,260 170,340 Q180,420 150,500 Q120,580 160,660 Q200,740 170,820" fill="none" stroke="#2a5a1a" stroke-width="3" stroke-linecap="round"/>
+            <!-- Left vine branches -->
+            <path d="M165,300 Q130,290 120,270 Q110,255 95,260" fill="none" stroke="#2a5a1a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="92" cy="258" rx="14" ry="8" fill="#3a7a2a" transform="rotate(-20,92,258)" class="vine-leaf"/>
+            <path d="M155,430 Q115,420 100,440 Q90,455 75,450" fill="none" stroke="#2a5a1a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="72" cy="448" rx="14" ry="8" fill="#3a7a2a" transform="rotate(15,72,448)" class="vine-leaf"/>
+            <path d="M162,590 Q125,570 108,590 Q98,605 80,600" fill="none" stroke="#2a5a1a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="77" cy="598" rx="14" ry="8" fill="#3a7a2a" transform="rotate(-10,77,598)" class="vine-leaf"/>
+            <!-- Vine flowers (left) -->
+            <circle cx="122" cy="268" r="8" fill="#ff6b9d" class="vine-flower vine-flower-l"/>
+            <circle cx="122" cy="268" r="4" fill="#fff0a0"/>
+            <circle cx="78" cy="602" r="7" fill="#ff8fab" class="vine-flower vine-flower-l"/>
+            <circle cx="78" cy="602" r="3.5" fill="#fff0a0"/>
+            <!-- Right vine main -->
+            <path id="vine-r1" d="M700,200 Q740,260 730,340 Q720,420 750,500 Q780,580 740,660 Q700,740 730,820" fill="none" stroke="#2a5a1a" stroke-width="3" stroke-linecap="round"/>
+            <!-- Right vine branches -->
+            <path d="M735,300 Q775,290 785,270 Q795,255 810,260" fill="none" stroke="#2a5a1a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="813" cy="258" rx="14" ry="8" fill="#3a7a2a" transform="rotate(20,813,258)" class="vine-leaf"/>
+            <path d="M745,430 Q785,420 800,440 Q810,455 825,450" fill="none" stroke="#2a5a1a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="828" cy="448" rx="14" ry="8" fill="#3a7a2a" transform="rotate(-15,828,448)" class="vine-leaf"/>
+            <path d="M738,590 Q775,570 792,590 Q802,605 820,600" fill="none" stroke="#2a5a1a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="823" cy="598" rx="14" ry="8" fill="#3a7a2a" transform="rotate(10,823,598)" class="vine-leaf"/>
+            <!-- Vine flowers (right) -->
+            <circle cx="778" cy="268" r="8" fill="#ff6b9d" class="vine-flower vine-flower-r"/>
+            <circle cx="778" cy="268" r="4" fill="#fff0a0"/>
+            <circle cx="822" cy="602" r="7" fill="#ff8fab" class="vine-flower vine-flower-r"/>
+            <circle cx="822" cy="602" r="3.5" fill="#fff0a0"/>
+
+            <!-- Arch vines -->
+            <path d="M300,100 Q350,60 450,50 Q550,60 600,100" fill="none" stroke="#2a5a1a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M320,85 Q330,65 360,55" fill="none" stroke="#2a5a1a" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="362" cy="52" rx="12" ry="7" fill="#3a7a2a" transform="rotate(-30,362,52)" class="vine-leaf"/>
+            <path d="M580,85 Q570,65 540,55" fill="none" stroke="#2a5a1a" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="538" cy="52" rx="12" ry="7" fill="#3a7a2a" transform="rotate(30,538,52)" class="vine-leaf"/>
+            <!-- Arch flowers -->
+            <circle cx="364" cy="50" r="7" fill="#c084fc" class="vine-flower arch-flower"/>
+            <circle cx="364" cy="50" r="3.5" fill="#fff0a0"/>
+            <circle cx="536" cy="50" r="7" fill="#c084fc" class="vine-flower arch-flower"/>
+            <circle cx="536" cy="50" r="3.5" fill="#fff0a0"/>
+            <circle cx="450" cy="30" r="9" fill="#f59e0b" class="vine-flower arch-flower-center"/>
+            <circle cx="450" cy="30" r="4.5" fill="#fff0a0"/>
+          </g>
+
+          <!-- ── GLOWING RUNES on gate ── -->
+          <g class="gate-runes" id="gate-runes" filter="url(#gate-bloom)">
+            <!-- Center rune circle above doors -->
+            <circle cx="450" cy="520" r="70" fill="none" stroke="#5fd8f0" stroke-width="1.5" class="center-rune-ring" opacity="0"/>
+            <circle cx="450" cy="520" r="50" fill="none" stroke="#a8f0ff" stroke-width="1" class="center-rune-ring" opacity="0"/>
+            <polygon points="450,460 460,490 492,490 467,508 477,540 450,522 423,540 433,508 408,490 440,490" fill="none" stroke="#5fd8f0" stroke-width="1.5" class="center-rune-star" opacity="0"/>
+            <!-- Rune script lines (ancient writing aesthetic) -->
+            <g class="rune-script" stroke="#5fd8f0" stroke-width="1" fill="none" opacity="0">
+              <path d="M350,450 Q380,440 420,445 Q440,447 450,445"/>
+              <path d="M350,460 Q380,455 420,458"/>
+              <path d="M550,450 Q520,440 480,445 Q460,447 450,445"/>
+              <path d="M550,460 Q520,455 480,458"/>
+            </g>
+            <!-- Rune dots orbiting -->
+            <circle cx="450" cy="450" r="4" fill="#5fd8f0" class="rune-orb rune-orb-1" opacity="0"/>
+            <circle cx="450" cy="450" r="3" fill="#a8f0ff" class="rune-orb rune-orb-2" opacity="0"/>
+            <circle cx="450" cy="450" r="3.5" fill="#c0f8ff" class="rune-orb rune-orb-3" opacity="0"/>
+          </g>
+
+          <!-- ── MAGIC DUST PARTICLES (SVG blur circles) ── -->
+          <g class="gate-dust" id="gate-dust" opacity="0.7">
+            <circle cx="450" cy="600" r="3" fill="#f0d060" filter="url(#rune-blur)" class="dust-mote"/>
+            <circle cx="320" cy="400" r="2" fill="#5fd8f0" filter="url(#rune-blur)" class="dust-mote"/>
+            <circle cx="580" cy="350" r="2.5" fill="#f0d060" filter="url(#rune-blur)" class="dust-mote"/>
+            <circle cx="240" cy="600" r="2" fill="#a8f0ff" filter="url(#rune-blur)" class="dust-mote"/>
+            <circle cx="660" cy="550" r="2" fill="#f5e27d" filter="url(#rune-blur)" class="dust-mote"/>
+            <circle cx="390" cy="200" r="2.5" fill="#c0f8ff" filter="url(#rune-blur)" class="dust-mote"/>
+            <circle cx="510" cy="220" r="2" fill="#f0d060" filter="url(#rune-blur)" class="dust-mote"/>
+          </g>
+
+          <!-- ── LIGHT BURST (shown on open) ── -->
+          <radialGradient id="light-burst" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" id="burst-center"/>
+            <stop offset="40%" stop-color="#f0d060" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#f0d060" stop-opacity="0"/>
+          </radialGradient>
+          <ellipse cx="450" cy="600" rx="300" ry="400" fill="url(#light-burst)" class="gate-light-burst" id="gate-light-burst" opacity="0"/>
+        </svg>
+
+        <!-- Gate glow ring behind -->
+        <div class="gate-glow-behind" id="gate-glow-behind" aria-hidden="true"></div>
+
+        <!-- Gate pulse rings -->
+        <div class="gate-pulse-rings" aria-hidden="true">
+          <div class="pulse-ring pulse-ring-1"></div>
+          <div class="pulse-ring pulse-ring-2"></div>
+          <div class="pulse-ring pulse-ring-3"></div>
+        </div>
+
+      </div><!-- /.gate-container -->
+
+      <!-- INTRO TEXT & CTA -->
+      <div class="intro-content" id="intro-content">
+        <p class="intro-tagline" id="intro-tagline">
+          <span class="tagline-word">Some</span>
+          <span class="tagline-word">stories</span>
+          <span class="tagline-word">begin</span>
+          <span class="tagline-word">with</span>
+          <span class="tagline-word">a</span>
+          <span class="tagline-word">single</span>
+          <span class="tagline-word">step…</span>
+        </p>
+
+        <button class="enter-btn" id="enter-btn" aria-label="Enter the magical experience">
+          <span class="enter-btn-bg"></span>
+          <span class="enter-btn-border"></span>
+          <span class="enter-btn-glow"></span>
+          <span class="enter-btn-text">ENTER</span>
+          <span class="enter-btn-particles"></span>
+        </button>
+
+        <p class="enter-hint" id="enter-hint">Touch to begin your journey</p>
+      </div>
+
+      <!-- Scroll indicator (after entering) -->
+      <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <p class="scroll-text">Scroll</p>
+      </div>
+
+    </section><!-- /#page-intro -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 2 — ENCHANTED FOREST
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-forest" class="page page-forest" data-page="1">
+
+      <div class="scene-container" id="scene-forest" aria-hidden="true"></div>
+      <canvas class="butterfly-canvas" id="butterfly-canvas-forest" aria-hidden="true"></canvas>
+      <canvas class="firefly-canvas" id="firefly-canvas-forest" aria-hidden="true"></canvas>
+
+      <!-- Forest layered trees (CSS parallax) -->
+      <div class="forest-layers" aria-hidden="true">
+        <div class="forest-layer tree-layer-far"></div>
+        <div class="forest-layer tree-layer-mid"></div>
+        <div class="forest-layer waterfall-layer"></div>
+        <div class="forest-layer mushroom-layer"></div>
+        <div class="forest-layer tree-layer-near"></div>
+        <div class="forest-layer ground-layer"></div>
+      </div>
+
+      <!-- Water reflection -->
+      <div class="water-surface" aria-hidden="true">
+        <canvas class="water-canvas" id="water-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Floating petals -->
+      <div class="petal-container" id="petal-container-forest" aria-hidden="true"></div>
+
+      <!-- Interactive flowers row -->
+      <div class="forest-flowers" id="forest-flowers" aria-hidden="true">
+        <div class="magic-flower" data-index="0"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+        <div class="magic-flower" data-index="1"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+        <div class="magic-flower" data-index="2"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+        <div class="magic-flower" data-index="3"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+        <div class="magic-flower" data-index="4"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+        <div class="magic-flower" data-index="5"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+        <div class="magic-flower" data-index="6"><div class="flower-stem"></div><div class="flower-head"><div class="flower-petal" style="--i:0"></div><div class="flower-petal" style="--i:1"></div><div class="flower-petal" style="--i:2"></div><div class="flower-petal" style="--i:3"></div><div class="flower-petal" style="--i:4"></div><div class="flower-center"></div></div><div class="flower-glow"></div></div>
+      </div>
+
+      <!-- Forest ambient animals (CSS animations) -->
+      <div class="forest-animals" aria-hidden="true">
+        <div class="animal deer" id="forest-deer">
+          <svg viewBox="0 0 120 140" class="deer-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60,120 Q40,100 30,80 Q20,60 35,50 Q30,40 40,30 Q50,20 60,25" fill="#a0724a" class="deer-body"/>
+            <circle cx="60" cy="22" r="16" fill="#c09060" class="deer-head"/>
+            <path d="M50,15 Q45,0 40,5 Q38,10 45,15" fill="#a0724a" class="deer-antler"/>
+            <path d="M70,15 Q75,0 80,5 Q82,10 75,15" fill="#a0724a" class="deer-antler"/>
+            <path d="M45,15 Q40,8 35,10" fill="#a0724a" class="deer-antler-branch"/>
+            <path d="M75,15 Q80,8 85,10" fill="#a0724a" class="deer-antler-branch"/>
+            <circle cx="55" cy="20" r="3" fill="#2a1a0a" class="deer-eye"/>
+            <path d="M35,60 Q25,70 20,90 Q15,110 25,115" fill="none" stroke="#a0724a" stroke-width="8" stroke-linecap="round" class="deer-leg"/>
+            <path d="M50,70 Q45,85 42,105 Q40,120 50,122" fill="none" stroke="#a0724a" stroke-width="8" stroke-linecap="round" class="deer-leg"/>
+            <path d="M70,70 Q75,85 78,105 Q80,120 70,122" fill="none" stroke="#a0724a" stroke-width="8" stroke-linecap="round" class="deer-leg"/>
+            <path d="M85,60 Q95,70 100,90 Q105,110 95,115" fill="none" stroke="#a0724a" stroke-width="8" stroke-linecap="round" class="deer-leg"/>
+          </svg>
+        </div>
+        <div class="animal rabbit" id="forest-rabbit">
+          <svg viewBox="0 0 80 100" class="rabbit-svg" fill="none">
+            <ellipse cx="40" cy="75" rx="25" ry="22" fill="#e8e0d0" class="rabbit-body"/>
+            <circle cx="40" cy="45" r="18" fill="#e8e0d0" class="rabbit-head"/>
+            <path d="M32,30 Q28,5 25,2 Q22,0 24,8 Q26,18 30,28" fill="#e8e0d0" stroke="#c8b8a0" stroke-width="1" class="rabbit-ear"/>
+            <path d="M48,30 Q52,5 55,2 Q58,0 56,8 Q54,18 50,28" fill="#e8e0d0" stroke="#c8b8a0" stroke-width="1" class="rabbit-ear"/>
+            <circle cx="35" cy="44" r="4" fill="#2a1a0a" class="rabbit-eye"/>
+            <circle cx="36" cy="43" r="1.5" fill="#fff" class="rabbit-eye-shine"/>
+            <ellipse cx="40" cy="52" r="5" ry="3" fill="#f0c0c0" class="rabbit-nose"/>
+          </svg>
+        </div>
+        <div class="animal owl" id="forest-owl">
+          <svg viewBox="0 0 90 110" class="owl-svg" fill="none">
+            <ellipse cx="45" cy="75" rx="28" ry="32" fill="#8b6914" class="owl-body"/>
+            <circle cx="45" cy="38" r="24" fill="#a07820" class="owl-head"/>
+            <!-- Ear tufts -->
+            <path d="M32,18 Q28,8 26,6 Q30,12 35,18" fill="#8b6914"/>
+            <path d="M58,18 Q62,8 64,6 Q60,12 55,18" fill="#8b6914"/>
+            <!-- Eyes -->
+            <circle cx="36" cy="38" r="10" fill="#e8d88a"/>
+            <circle cx="54" cy="38" r="10" fill="#e8d88a"/>
+            <circle cx="36" cy="38" r="6" fill="#1a0a00"/>
+            <circle cx="54" cy="38" r="6" fill="#1a0a00"/>
+            <circle cx="37" cy="36" r="2" fill="#fff" opacity="0.8"/>
+            <circle cx="55" cy="36" r="2" fill="#fff" opacity="0.8"/>
+            <!-- Beak -->
+            <path d="M40,45 Q45,52 50,45 Q45,42 40,45 Z" fill="#c8973a"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Forest text overlay -->
+      <div class="forest-content" id="forest-content">
+        <h2 class="forest-title" id="forest-title">
+          <span class="forest-title-line">Through the Enchanted</span>
+          <span class="forest-title-line forest-title-accent">Forest of Dreams</span>
+        </h2>
+        <p class="forest-subtitle" id="forest-subtitle">Where every leaf tells a love story…</p>
+      </div>
+
+    </section><!-- /#page-forest -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 3 — MAGICAL COUNTDOWN
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-countdown" class="page page-countdown" data-page="2">
+
+      <div class="scene-container" id="scene-countdown" aria-hidden="true"></div>
+
+      <!-- Giant magical tree (SVG) -->
+      <div class="countdown-tree-wrap" aria-hidden="true">
+        <svg class="countdown-tree" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="tree-canopy-grd" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#2a5a1a"/>
+              <stop offset="50%" stop-color="#1a4010"/>
+              <stop offset="100%" stop-color="#0a2008"/>
+            </radialGradient>
+            <radialGradient id="bark-grd" cx="30%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#6b4226"/>
+              <stop offset="100%" stop-color="#3a1f0a"/>
+            </radialGradient>
+            <radialGradient id="tree-glow-inner" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a0ffd0" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#00ff88" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="tree-glow">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="12"/>
+            </filter>
+          </defs>
+          <!-- Root system -->
+          <path d="M350,880 Q300,870 260,860 Q220,850 200,830 Q250,835 300,850 Q330,858 350,860Z" fill="#3a1f0a"/>
+          <path d="M450,880 Q500,870 540,860 Q580,850 600,830 Q550,835 500,850 Q470,858 450,860Z" fill="#3a1f0a"/>
+          <path d="M380,880 Q360,900 340,920" stroke="#3a1f0a" stroke-width="20" stroke-linecap="round" fill="none"/>
+          <path d="M420,880 Q440,900 460,920" stroke="#3a1f0a" stroke-width="20" stroke-linecap="round" fill="none"/>
+          <path d="M390,885 Q388,910 385,935" stroke="#3a1f0a" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M410,885 Q412,910 415,935" stroke="#3a1f0a" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <!-- Main trunk -->
+          <path d="M330,870 Q320,700 310,550 Q300,400 320,280 Q340,160 400,80 Q460,160 480,280 Q500,400 490,550 Q480,700 470,870 Z" fill="url(#bark-grd)" class="tree-trunk"/>
+          <!-- Trunk texture lines -->
+          <path d="M360,800 Q355,700 350,600 Q345,500 355,400" fill="none" stroke="#5a3020" stroke-width="3" opacity="0.5"/>
+          <path d="M390,810 Q388,700 387,590 Q386,480 390,370" fill="none" stroke="#5a3020" stroke-width="2" opacity="0.4"/>
+          <!-- Major branches -->
+          <path d="M320,400 Q250,350 180,320 Q130,300 100,310" fill="none" stroke="#4a2a10" stroke-width="40" stroke-linecap="round"/>
+          <path d="M480,400 Q550,350 620,320 Q670,300 700,310" fill="none" stroke="#4a2a10" stroke-width="40" stroke-linecap="round"/>
+          <path d="M330,280 Q260,220 200,200 Q155,190 130,200" fill="none" stroke="#4a2a10" stroke-width="28" stroke-linecap="round"/>
+          <path d="M470,280 Q540,220 600,200 Q645,190 670,200" fill="none" stroke="#4a2a10" stroke-width="28" stroke-linecap="round"/>
+          <!-- Sub branches -->
+          <path d="M180,320 Q140,280 120,250 Q105,230 90,240" fill="none" stroke="#4a2a10" stroke-width="18" stroke-linecap="round"/>
+          <path d="M180,320 Q160,360 150,390" fill="none" stroke="#4a2a10" stroke-width="16" stroke-linecap="round"/>
+          <path d="M620,320 Q660,280 680,250 Q695,230 710,240" fill="none" stroke="#4a2a10" stroke-width="18" stroke-linecap="round"/>
+          <path d="M620,320 Q640,360 650,390" fill="none" stroke="#4a2a10" stroke-width="16" stroke-linecap="round"/>
+          <!-- Canopy glow base -->
+          <ellipse cx="400" cy="350" rx="320" ry="280" fill="url(#tree-glow-inner)" filter="url(#tree-glow)"/>
+          <!-- Main canopy -->
+          <ellipse cx="400" cy="300" rx="300" ry="260" fill="url(#tree-canopy-grd)" class="tree-canopy-main"/>
+          <!-- Canopy secondary layer -->
+          <ellipse cx="400" cy="200" rx="220" ry="190" fill="#1a4010"/>
+          <ellipse cx="400" cy="140" rx="140" ry="130" fill="#2a5a1a"/>
+          <ellipse cx="400" cy="100" rx="80" ry="70" fill="#3a7020"/>
+          <!-- Leaf clusters (detailed) -->
+          <g class="leaf-cluster" fill="#2a6018">
+            <ellipse cx="200" cy="260" rx="60" ry="45" transform="rotate(-15,200,260)"/>
+            <ellipse cx="165" cy="210" rx="45" ry="35" transform="rotate(-30,165,210)"/>
+            <ellipse cx="600" cy="260" rx="60" ry="45" transform="rotate(15,600,260)"/>
+            <ellipse cx="635" cy="210" rx="45" ry="35" transform="rotate(30,635,210)"/>
+            <ellipse cx="160" cy="360" rx="55" ry="40" transform="rotate(-10,160,360)"/>
+            <ellipse cx="640" cy="360" rx="55" ry="40" transform="rotate(10,640,360)"/>
+          </g>
+          <!-- Light spots on canopy -->
+          <g fill="#4a8a28" opacity="0.5">
+            <circle cx="300" cy="220" r="30"/>
+            <circle cx="480" cy="200" r="25"/>
+            <circle cx="360" cy="160" r="20"/>
+            <circle cx="440" cy="250" r="22"/>
+            <circle cx="250" cy="300" r="28"/>
+            <circle cx="550" cy="280" r="26"/>
+          </g>
+          <!-- Glowing orbs on tree (magic lights) -->
+          <g class="tree-lights">
+            <circle cx="200" cy="280" r="6" fill="#a0ffd0" class="tree-orb" filter="url(#tree-glow)"/>
+            <circle cx="600" cy="280" r="6" fill="#a0ffd0" class="tree-orb" filter="url(#tree-glow)"/>
+            <circle cx="160" cy="350" r="5" fill="#f0d060" class="tree-orb" filter="url(#tree-glow)"/>
+            <circle cx="640" cy="350" r="5" fill="#f0d060" class="tree-orb" filter="url(#tree-glow)"/>
+            <circle cx="140" cy="220" r="4" fill="#c084fc" class="tree-orb" filter="url(#tree-glow)"/>
+            <circle cx="660" cy="220" r="4" fill="#c084fc" class="tree-orb" filter="url(#tree-glow)"/>
+            <circle cx="400" cy="80" r="8" fill="#ffd0a0" class="tree-orb-top" filter="url(#tree-glow)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Countdown content overlay (inside tree) -->
+      <div class="countdown-content" id="countdown-content">
+        <p class="countdown-label">The celebration begins in</p>
+
+        <!-- Timer digits -->
+        <div class="countdown-timer" id="countdown-timer" role="timer" aria-live="polite" aria-label="Wedding countdown timer">
+          <div class="timer-unit" id="timer-days">
+            <div class="timer-digit-wrap">
+              <div class="timer-digit" id="days-tens" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+              <div class="timer-digit" id="days-ones" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+            </div>
+            <span class="timer-label">Days</span>
+          </div>
+          <div class="timer-separator">
+            <span class="sep-dot"></span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="timer-unit" id="timer-hours">
+            <div class="timer-digit-wrap">
+              <div class="timer-digit" id="hours-tens" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+              <div class="timer-digit" id="hours-ones" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+            </div>
+            <span class="timer-label">Hours</span>
+          </div>
+          <div class="timer-separator">
+            <span class="sep-dot"></span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="timer-unit" id="timer-mins">
+            <div class="timer-digit-wrap">
+              <div class="timer-digit" id="mins-tens" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+              <div class="timer-digit" id="mins-ones" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+            </div>
+            <span class="timer-label">Minutes</span>
+          </div>
+          <div class="timer-separator">
+            <span class="sep-dot"></span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="timer-unit" id="timer-secs">
+            <div class="timer-digit-wrap">
+              <div class="timer-digit" id="secs-tens" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+              <div class="timer-digit" id="secs-ones" data-val="0">
+                <div class="digit-inner">
+                  <span class="digit-top">0</span>
+                  <span class="digit-bottom">0</span>
+                </div>
+              </div>
+            </div>
+            <span class="timer-label">Seconds</span>
+          </div>
+        </div><!-- /#countdown-timer -->
+
+        <!-- Orbiting magic rings -->
+        <div class="timer-orbit-rings" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-1"></div>
+          <div class="orbit-ring orbit-ring-2"></div>
+          <div class="orbit-ring orbit-ring-3"></div>
+        </div>
+
+        <p class="countdown-date-text">Saturday, September 20th, 2026</p>
+      </div>
+
+      <!-- Falling leaves -->
+      <div class="falling-leaves" id="falling-leaves-countdown" aria-hidden="true"></div>
+
+    </section><!-- /#page-countdown -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 4 — THE QURAN VERSE
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-verse" class="page page-verse" data-page="3">
+
+      <div class="scene-container" id="scene-verse" aria-hidden="true"></div>
+
+      <!-- Sunset golden sky layers -->
+      <div class="sunset-sky" aria-hidden="true">
+        <div class="sky-layer sky-horizon"></div>
+        <div class="sky-layer sky-mid"></div>
+        <div class="sky-layer sky-top"></div>
+        <!-- Light rays from sun -->
+        <div class="sun-orb" aria-hidden="true">
+          <div class="sun-core"></div>
+          <div class="sun-halo"></div>
+          <div class="sun-glow"></div>
+        </div>
+        <div class="sun-rays" aria-hidden="true">
+          <div class="sun-ray" style="--r:0deg"></div>
+          <div class="sun-ray" style="--r:30deg"></div>
+          <div class="sun-ray" style="--r:60deg"></div>
+          <div class="sun-ray" style="--r:90deg"></div>
+          <div class="sun-ray" style="--r:120deg"></div>
+          <div class="sun-ray" style="--r:150deg"></div>
+          <div class="sun-ray" style="--r:180deg"></div>
+          <div class="sun-ray" style="--r:210deg"></div>
+          <div class="sun-ray" style="--r:240deg"></div>
+          <div class="sun-ray" style="--r:270deg"></div>
+          <div class="sun-ray" style="--r:300deg"></div>
+          <div class="sun-ray" style="--r:330deg"></div>
+        </div>
+      </div>
+
+      <!-- Floating petals during verse -->
+      <div class="petal-container" id="petal-container-verse" aria-hidden="true"></div>
+      <canvas class="firefly-canvas" id="firefly-canvas-verse" aria-hidden="true"></canvas>
+
+      <!-- Verse content -->
+      <div class="verse-content" id="verse-content">
+        <!-- Golden decorative border -->
+        <div class="verse-frame" aria-hidden="true">
+          <svg class="verse-frame-svg" viewBox="0 0 700 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="frame-gold-v" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5e27d"/>
+                <stop offset="50%" stop-color="#c8973a"/>
+                <stop offset="100%" stop-color="#f5e27d"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer ornate border -->
+            <rect x="10" y="10" width="680" height="480" rx="20" fill="none" stroke="url(#frame-gold-v)" stroke-width="2" opacity="0.8"/>
+            <rect x="20" y="20" width="660" height="460" rx="16" fill="none" stroke="#c8973a" stroke-width="1" opacity="0.5"/>
+            <!-- Corner ornaments -->
+            <g class="frame-corner" transform="translate(10,10)">
+              <circle cx="0" cy="0" r="12" fill="#f0d060" opacity="0.8"/>
+              <path d="M0,-12 Q12,-6 12,0 Q6,12 0,12" fill="none" stroke="#f5e27d" stroke-width="1.5"/>
+              <path d="M0,-20 L0,-14 M-20,0 L-14,0" stroke="#c8973a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="frame-corner" transform="translate(690,10) scale(-1,1)">
+              <circle cx="0" cy="0" r="12" fill="#f0d060" opacity="0.8"/>
+              <path d="M0,-12 Q12,-6 12,0 Q6,12 0,12" fill="none" stroke="#f5e27d" stroke-width="1.5"/>
+              <path d="M0,-20 L0,-14 M-20,0 L-14,0" stroke="#c8973a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="frame-corner" transform="translate(10,490) scale(1,-1)">
+              <circle cx="0" cy="0" r="12" fill="#f0d060" opacity="0.8"/>
+              <path d="M0,-12 Q12,-6 12,0 Q6,12 0,12" fill="none" stroke="#f5e27d" stroke-width="1.5"/>
+              <path d="M0,-20 L0,-14 M-20,0 L-14,0" stroke="#c8973a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="frame-corner" transform="translate(690,490) scale(-1,-1)">
+              <circle cx="0" cy="0" r="12" fill="#f0d060" opacity="0.8"/>
+              <path d="M0,-12 Q12,-6 12,0 Q6,12 0,12" fill="none" stroke="#f5e27d" stroke-width="1.5"/>
+              <path d="M0,-20 L0,-14 M-20,0 L-14,0" stroke="#c8973a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <!-- Top center ornament -->
+            <circle cx="350" cy="10" r="10" fill="#f0d060"/>
+            <path d="M330,10 Q340,0 350,10 Q360,0 370,10" fill="none" stroke="#f5e27d" stroke-width="1.5"/>
+            <!-- Bottom center ornament -->
+            <circle cx="350" cy="490" r="10" fill="#f0d060"/>
+            <!-- Side ornaments -->
+            <circle cx="10" cy="250" r="8" fill="#f0d060" opacity="0.8"/>
+            <circle cx="690" cy="250" r="8" fill="#f0d060" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Bismillah -->
+        <div class="bismillah-wrap" id="bismillah">
+          <p class="bismillah-text" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+          <p class="bismillah-trans">In the name of Allah, the Most Gracious, the Most Merciful</p>
+        </div>
+
+        <!-- Main Arabic verse -->
+        <div class="arabic-verse-wrap" id="arabic-verse">
+          <!-- SVG calligraphy path animation -->
+          <p class="arabic-verse-text" lang="ar" dir="rtl" id="arabic-text">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+          </p>
+        </div>
+
+        <!-- Translation -->
+        <div class="verse-translation" id="verse-translation">
+          <p class="verse-translation-text">
+            "And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought."
+          </p>
+          <p class="verse-reference">— Surah Ar-Rum, 30:21</p>
+        </div>
+      </div>
+
+    </section><!-- /#page-verse -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 5 — BRIDE & GROOM STORY (STORYBOOK)
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-story" class="page page-story" data-page="4">
+
+      <div class="scene-container" id="scene-story" aria-hidden="true"></div>
+      <canvas class="butterfly-canvas" id="butterfly-canvas-story" aria-hidden="true"></canvas>
+
+      <!-- Storybook header -->
+      <div class="storybook-header" id="storybook-header">
+        <div class="storybook-title-wrap">
+          <svg class="storybook-deco" viewBox="0 0 600 80" fill="none" aria-hidden="true">
+            <path d="M50,40 Q150,10 300,40 Q450,70 550,40" stroke="#c8973a" stroke-width="1.5" fill="none" opacity="0.7"/>
+            <circle cx="300" cy="40" r="8" fill="#f0d060" opacity="0.9"/>
+            <circle cx="50" cy="40" r="5" fill="#f0d060" opacity="0.7"/>
+            <circle cx="550" cy="40" r="5" fill="#f0d060" opacity="0.7"/>
+          </svg>
+          <h2 class="storybook-title">Our Story</h2>
+          <svg class="storybook-deco storybook-deco-flip" viewBox="0 0 600 80" fill="none" aria-hidden="true">
+            <path d="M50,40 Q150,10 300,40 Q450,70 550,40" stroke="#c8973a" stroke-width="1.5" fill="none" opacity="0.7"/>
+            <circle cx="300" cy="40" r="8" fill="#f0d060" opacity="0.9"/>
+          </svg>
+        </div>
+        <p class="storybook-subtitle">Every great love story has a beginning…</p>
+      </div>
+
+      <!-- Storybook chapters (horizontal scroll + parallax) -->
+      <div class="storybook-track" id="storybook-track">
+
+        <!-- Chapter 1 -->
+        <article class="story-chapter" data-chapter="1" id="chapter-1">
+          <div class="chapter-frame">
+            <div class="chapter-photo-wrap">
+              <div class="chapter-photo" id="chapter-photo-1" style="background: linear-gradient(135deg, #1a3a2a 0%, #0d2015 100%);">
+                <div class="photo-placeholder">
+                  <div class="photo-couple-silhouette silhouette-meeting" aria-label="The first meeting"></div>
+                </div>
+                <div class="photo-frame-border"></div>
+                <div class="photo-frame-corner tl"></div>
+                <div class="photo-frame-corner tr"></div>
+                <div class="photo-frame-corner bl"></div>
+                <div class="photo-frame-corner br"></div>
+              </div>
+            </div>
+            <div class="chapter-text">
+              <div class="chapter-number">Chapter I</div>
+              <h3 class="chapter-title">The First Meeting</h3>
+              <p class="chapter-body">In the autumn of 2020, two paths crossed beneath the golden canopy of fate. A glance became a smile, a smile became a conversation, and a conversation became forever…</p>
+              <div class="chapter-date">Autumn 2020</div>
+            </div>
+          </div>
+          <div class="chapter-leaves" aria-hidden="true"></div>
+        </article>
+
+        <!-- Chapter 2 -->
+        <article class="story-chapter" data-chapter="2" id="chapter-2">
+          <div class="chapter-frame chapter-frame-reverse">
+            <div class="chapter-text">
+              <div class="chapter-number">Chapter II</div>
+              <h3 class="chapter-title">The First Adventure</h3>
+              <p class="chapter-body">Together they explored the world — each journey deepening the wonder, each sunset painting their story in hues of gold and violet…</p>
+              <div class="chapter-date">Spring 2021</div>
+            </div>
+            <div class="chapter-photo-wrap">
+              <div class="chapter-photo" id="chapter-photo-2" style="background: linear-gradient(135deg, #1a2a4a 0%, #0d1530 100%);">
+                <div class="photo-placeholder">
+                  <div class="photo-couple-silhouette silhouette-adventure" aria-label="First adventure together"></div>
+                </div>
+                <div class="photo-frame-border"></div>
+                <div class="photo-frame-corner tl"></div>
+                <div class="photo-frame-corner tr"></div>
+                <div class="photo-frame-corner bl"></div>
+                <div class="photo-frame-corner br"></div>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-leaves" aria-hidden="true"></div>
+        </article>
+
+        <!-- Chapter 3 -->
+        <article class="story-chapter" data-chapter="3" id="chapter-3">
+          <div class="chapter-frame">
+            <div class="chapter-photo-wrap">
+              <div class="chapter-photo" id="chapter-photo-3" style="background: linear-gradient(135deg, #3a1a2a 0%, #200d15 100%);">
+                <div class="photo-placeholder">
+                  <div class="photo-couple-silhouette silhouette-proposal" aria-label="The proposal"></div>
+                </div>
+                <div class="photo-frame-border"></div>
+                <div class="photo-frame-corner tl"></div>
+                <div class="photo-frame-corner tr"></div>
+                <div class="photo-frame-corner bl"></div>
+                <div class="photo-frame-corner br"></div>
+              </div>
+            </div>
+            <div class="chapter-text">
+              <div class="chapter-number">Chapter III</div>
+              <h3 class="chapter-title">The Proposal</h3>
+              <p class="chapter-body">Under a thousand stars, with trembling hands and a heart full of certainty, he whispered the four words that would change both of their worlds forever…</p>
+              <div class="chapter-date">December 2023</div>
+            </div>
+          </div>
+          <div class="chapter-leaves" aria-hidden="true"></div>
+        </article>
+
+        <!-- Chapter 4 -->
+        <article class="story-chapter" data-chapter="4" id="chapter-4">
+          <div class="chapter-frame chapter-frame-reverse">
+            <div class="chapter-text">
+              <div class="chapter-number">Chapter IV</div>
+              <h3 class="chapter-title">The Wedding</h3>
+              <p class="chapter-body">Now, the greatest chapter begins. Join us as we begin our forever — surrounded by those we love most, in a celebration the forest itself will remember…</p>
+              <div class="chapter-date">September 20, 2026</div>
+            </div>
+            <div class="chapter-photo-wrap">
+              <div class="chapter-photo" id="chapter-photo-4" style="background: linear-gradient(135deg, #2a1a0a 0%, #150d00 100%);">
+                <div class="photo-placeholder">
+                  <div class="photo-couple-silhouette silhouette-wedding" aria-label="The wedding"></div>
+                </div>
+                <div class="photo-frame-border"></div>
+                <div class="photo-frame-corner tl"></div>
+                <div class="photo-frame-corner tr"></div>
+                <div class="photo-frame-corner bl"></div>
+                <div class="photo-frame-corner br"></div>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-leaves" aria-hidden="true"></div>
+        </article>
+
+      </div><!-- /.storybook-track -->
+
+    </section><!-- /#page-story -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 6 — WEDDING DETAILS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-details" class="page page-details" data-page="5">
+
+      <div class="scene-container" id="scene-details" aria-hidden="true"></div>
+
+      <!-- Castle silhouette background -->
+      <div class="castle-wrap" aria-hidden="true">
+        <svg class="castle-svg" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Sky gradient inside SVG for tonal blend -->
+          <defs>
+            <linearGradient id="castle-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0d1530"/>
+              <stop offset="100%" stop-color="#1a2550"/>
+            </linearGradient>
+            <radialGradient id="castle-moon-grd" cx="70%" cy="20%" r="15%">
+              <stop offset="0%" stop-color="#fffce0"/>
+              <stop offset="60%" stop-color="#f0d060" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#f0d060" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1400" height="600" fill="url(#castle-sky)"/>
+          <!-- Moon -->
+          <circle cx="980" cy="100" r="50" fill="#fffce0" opacity="0.9"/>
+          <circle cx="980" cy="100" r="50" fill="url(#castle-moon-grd)" filter="url(#tree-glow)"/>
+          <!-- Castle main structure -->
+          <rect x="400" y="250" width="600" height="350" fill="#0a0d20"/>
+          <!-- Castle towers -->
+          <rect x="350" y="180" width="120" height="420" fill="#0d1025"/>
+          <rect x="930" y="180" width="120" height="420" fill="#0d1025"/>
+          <!-- Center tower tall -->
+          <rect x="620" y="100" width="160" height="500" fill="#0a0d20"/>
+          <!-- Tower tops (battlements) -->
+          <path d="M350,180 L350,160 L370,160 L370,180 L390,180 L390,160 L410,160 L410,180 L430,180 L430,160 L450,160 L450,180 L470,180" fill="#0d1025"/>
+          <path d="M930,180 L930,160 L950,160 L950,180 L970,180 L970,160 L990,160 L990,180 L1010,180 L1010,160 L1030,160 L1030,180 L1050,180" fill="#0d1025"/>
+          <path d="M620,100 L620,80 L645,80 L645,100 L665,100 L665,80 L690,80 L690,100 L710,100 L710,80 L735,80 L735,100 L760,100 L760,80 L780,100" fill="#0a0d20"/>
+          <!-- Spires -->
+          <polygon points="410,160 410,80 430,160" fill="#151d3a"/>
+          <polygon points="450,160 450,80 470,160" fill="#151d3a"/>
+          <polygon points="950,160 950,80 970,160" fill="#151d3a"/>
+          <polygon points="990,160 990,80 1010,160" fill="#151d3a"/>
+          <polygon points="690,80 700,0 710,80" fill="#1a2050"/>
+          <!-- Castle windows (glowing) -->
+          <rect x="440" y="280" width="40" height="60" rx="4" fill="#f0d060" opacity="0.6"/>
+          <rect x="520" y="280" width="40" height="60" rx="4" fill="#f0d060" opacity="0.4"/>
+          <rect x="840" y="280" width="40" height="60" rx="4" fill="#f0d060" opacity="0.5"/>
+          <rect x="920" y="280" width="40" height="60" rx="4" fill="#f0d060" opacity="0.3"/>
+          <rect x="665" y="200" width="70" height="100" rx="6" fill="#a0c8ff" opacity="0.5"/>
+          <!-- Castle gate/door arch -->
+          <path d="M640,600 L640,440 Q700,400 760,440 L760,600 Z" fill="#050810"/>
+          <!-- Flags -->
+          <line x1="410" y1="80" x2="410" y2="20" stroke="#c8973a" stroke-width="2"/>
+          <path d="M410,20 L440,30 L410,40" fill="#c8973a"/>
+          <line x1="990" y1="80" x2="990" y2="20" stroke="#c8973a" stroke-width="2"/>
+          <path d="M990,20 L1020,30 L990,40" fill="#c8973a"/>
+          <!-- Ground line -->
+          <rect x="0" y="595" width="1400" height="5" fill="#070910"/>
+          <!-- Trees silhouette sides -->
+          <path d="M0,400 Q30,300 60,280 Q90,300 120,400" fill="#060a14"/>
+          <path d="M100,450 Q140,320 180,300 Q220,320 260,450" fill="#070c17"/>
+          <path d="M1140,450 Q1180,320 1220,300 Q1260,320 1300,450" fill="#070c17"/>
+          <path d="M1280,400 Q1310,300 1340,280 Q1370,300 1400,400" fill="#060a14"/>
+        </svg>
+      </div>
+
+      <!-- Golden particles (floating) -->
+      <canvas class="golden-particle-canvas" id="golden-particle-canvas" aria-hidden="true"></canvas>
+
+      <!-- Details content -->
+      <div class="details-content" id="details-content">
+        <h2 class="details-title" id="details-title">The Celebration</h2>
+        <p class="details-subtitle" id="details-subtitle">You are warmly invited to witness our beginning</p>
+
+        <!-- Glass cards grid -->
+        <div class="details-cards" id="details-cards">
+
+          <!-- Card: Date & Time -->
+          <div class="detail-card" data-card="date" id="card-date">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-icon">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="5" y="10" width="40" height="36" rx="6" stroke="#f0d060" stroke-width="2"/>
+                  <line x1="5" y1="22" x2="45" y2="22" stroke="#f0d060" stroke-width="1.5"/>
+                  <line x1="16" y1="5" x2="16" y2="16" stroke="#f0d060" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="34" y1="5" x2="34" y2="16" stroke="#f0d060" stroke-width="2" stroke-linecap="round"/>
+                  <text x="25" y="36" text-anchor="middle" fill="#f0d060" font-size="14" font-family="Cinzel" font-weight="600">20</text>
+                </svg>
+              </div>
+              <h3 class="card-title">Date &amp; Time</h3>
+              <div class="card-body">
+                <p class="card-main">Saturday</p>
+                <p class="card-accent">September 20, 2026</p>
+                <p class="card-secondary">Ceremony at 6:00 PM</p>
+                <p class="card-secondary">Reception to follow</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card: Location -->
+          <div class="detail-card card-featured" data-card="location" id="card-location">
+            <div class="card-glow card-glow-featured"></div>
+            <div class="card-inner">
+              <div class="card-icon">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M25 5C17.27 5 11 11.27 11 19C11 30 25 45 25 45C25 45 39 30 39 19C39 11.27 32.73 5 25 5Z" stroke="#f0d060" stroke-width="2"/>
+                  <circle cx="25" cy="19" r="6" stroke="#f0d060" stroke-width="2"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Location</h3>
+              <div class="card-body">
+                <p class="card-main">The Grand Palace Gardens</p>
+                <p class="card-accent">Istanbul, Turkey</p>
+                <p class="card-secondary">Ciragan Palace Kempinski</p>
+              </div>
+              <a href="https://maps.google.com/?q=Ciragan+Palace+Kempinski+Istanbul" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-map" id="btn-map">
+                <span class="btn-glow"></span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2L13 8H18L14 12L16 18L10 14L4 18L6 12L2 8H7L10 2Z" fill="currentColor"/></svg>
+                Open in Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- Card: Dress Code -->
+          <div class="detail-card" data-card="dresscode" id="card-dresscode">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-icon">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M15 10 Q10 15 8 25 L12 25 L12 42 L38 42 L38 25 L42 25 Q40 15 35 10 Q30 14 25 14 Q20 14 15 10Z" stroke="#f0d060" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M25 14 L25 42" stroke="#f0d060" stroke-width="1" opacity="0.5"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Dress Code</h3>
+              <div class="card-body">
+                <p class="card-main">Black Tie</p>
+                <p class="card-accent">Formal Elegance</p>
+                <p class="card-secondary">Ladies: Floor-length gowns</p>
+                <p class="card-secondary">Gentlemen: Tuxedo or Suit</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card: RSVP -->
+          <div class="detail-card card-rsvp" data-card="rsvp" id="card-rsvp">
+            <div class="card-glow card-glow-rsvp"></div>
+            <div class="card-inner">
+              <div class="card-icon">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 10 L25 28 L45 10" stroke="#f0d060" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="5" y="10" width="40" height="32" rx="4" stroke="#f0d060" stroke-width="2"/>
+                </svg>
+              </div>
+              <h3 class="card-title">RSVP</h3>
+              <div class="card-body">
+                <p class="card-accent">Please respond by</p>
+                <p class="card-main">August 20, 2026</p>
+              </div>
+              <button class="card-btn card-btn-rsvp" id="btn-rsvp">
+                <span class="btn-glow btn-glow-rsvp"></span>
+                ✉ Confirm Attendance
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /.details-cards -->
+
+        <!-- Animated compass -->
+        <div class="compass-wrap" id="compass-wrap" aria-hidden="true">
+          <svg class="compass-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" stroke="#c8973a" stroke-width="2" opacity="0.8"/>
+            <circle cx="60" cy="60" r="48" stroke="#f0d060" stroke-width="1" opacity="0.5"/>
+            <circle cx="60" cy="60" r="40" stroke="#c8973a" stroke-width="1" opacity="0.4"/>
+            <!-- Cardinal points -->
+            <text x="60" y="14" text-anchor="middle" fill="#f0d060" font-size="10" font-family="Cinzel" font-weight="700">N</text>
+            <text x="60" y="110" text-anchor="middle" fill="#f0d060" font-size="10" font-family="Cinzel">S</text>
+            <text x="108" y="64" text-anchor="middle" fill="#f0d060" font-size="10" font-family="Cinzel">E</text>
+            <text x="12" y="64" text-anchor="middle" fill="#f0d060" font-size="10" font-family="Cinzel">W</text>
+            <!-- Tick marks -->
+            <line x1="60" y1="20" x2="60" y2="28" stroke="#c8973a" stroke-width="1.5"/>
+            <line x1="60" y1="92" x2="60" y2="100" stroke="#c8973a" stroke-width="1.5"/>
+            <line x1="20" y1="60" x2="28" y2="60" stroke="#c8973a" stroke-width="1.5"/>
+            <line x1="92" y1="60" x2="100" y2="60" stroke="#c8973a" stroke-width="1.5"/>
+            <!-- Compass needle -->
+            <g id="compass-needle">
+              <polygon points="60,20 64,60 60,56 56,60" fill="#e84040"/>
+              <polygon points="60,100 64,60 60,64 56,60" fill="#f0d060"/>
+            </g>
+            <circle cx="60" cy="60" r="5" fill="#f0d060"/>
+            <circle cx="60" cy="60" r="3" fill="#c8973a"/>
+          </svg>
+        </div>
+
+      </div><!-- /.details-content -->
+
+    </section><!-- /#page-details -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE 7 — FINALE (Night Sky)
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="page-finale" class="page page-finale" data-page="6">
+
+      <!-- Star + aurora canvas -->
+      <canvas class="star-canvas" id="star-canvas" aria-hidden="true"></canvas>
+      <canvas class="aurora-canvas" id="aurora-canvas" aria-hidden="true"></canvas>
+      <canvas class="firework-canvas" id="firework-canvas" aria-hidden="true"></canvas>
+      <canvas class="finale-firefly-canvas" id="finale-firefly-canvas" aria-hidden="true"></canvas>
+
+      <!-- Moonlight -->
+      <div class="finale-moon" aria-hidden="true">
+        <div class="moon-core"></div>
+        <div class="moon-halo"></div>
+        <div class="moon-glow"></div>
+        <div class="moon-ring"></div>
+      </div>
+
+      <!-- Magical blooming tree (finale) -->
+      <div class="finale-tree-wrap" aria-hidden="true">
+        <svg class="finale-tree" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="finale-canopy-grd" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#1a3a2a"/>
+              <stop offset="100%" stop-color="#050f08"/>
+            </radialGradient>
+            <radialGradient id="blossom-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffb0d0" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#ff6090" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="blossom-bloom">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6"/>
+            </filter>
+          </defs>
+          <!-- Trunk -->
+          <path d="M270,680 Q265,550 260,420 Q255,300 280,180 Q300,80 300,50 Q320,80 320,180 Q340,300 340,420 Q335,550 330,680 Z" fill="#2a1505"/>
+          <!-- Branches -->
+          <path d="M265,300 Q200,250 150,230 Q110,220 90,230" stroke="#2a1505" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <path d="M335,300 Q400,250 450,230 Q490,220 510,230" stroke="#2a1505" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <path d="M272,200 Q220,160 180,150 Q150,145 130,155" stroke="#2a1505" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <path d="M328,200 Q380,160 420,150 Q450,145 470,155" stroke="#2a1505" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <!-- Dark canopy base -->
+          <ellipse cx="300" cy="280" rx="250" ry="220" fill="url(#finale-canopy-grd)"/>
+          <!-- Blossom glow blobs -->
+          <g class="finale-blossoms" opacity="0">
+            <circle cx="160" cy="240" r="40" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+            <circle cx="440" cy="240" r="40" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+            <circle cx="130" cy="160" r="30" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+            <circle cx="470" cy="160" r="30" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+            <circle cx="300" cy="80" r="35" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+            <circle cx="220" cy="130" r="28" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+            <circle cx="380" cy="130" r="28" fill="url(#blossom-glow)" filter="url(#blossom-bloom)"/>
+          </g>
+          <!-- Individual blossoms (circles) -->
+          <g class="finale-blossom-flowers" opacity="0">
+            <circle cx="160" cy="240" r="8" fill="#ffb0d0"/>
+            <circle cx="440" cy="240" r="8" fill="#ffb0d0"/>
+            <circle cx="300" cy="80" r="10" fill="#ffd0e0"/>
+            <circle cx="130" cy="160" r="7" fill="#ffb0d0"/>
+            <circle cx="470" cy="160" r="7" fill="#ffb0d0"/>
+            <circle cx="220" cy="130" r="6" fill="#ffc0d8"/>
+            <circle cx="380" cy="130" r="6" fill="#ffc0d8"/>
+            <circle cx="190" cy="290" r="6" fill="#ff90c0"/>
+            <circle cx="410" cy="290" r="6" fill="#ff90c0"/>
+            <circle cx="250" cy="200" r="5" fill="#ffb0d0"/>
+            <circle cx="350" cy="200" r="5" fill="#ffb0d0"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Couple names reveal -->
+      <div class="finale-content" id="finale-content">
+
+        <div class="finale-names-wrap" id="finale-names-wrap">
+          <div class="finale-name finale-name-bride" id="finale-name-bride">
+            <span class="name-char" aria-hidden="true">L</span>
+            <span class="name-char" aria-hidden="true">a</span>
+            <span class="name-char" aria-hidden="true">y</span>
+            <span class="name-char" aria-hidden="true">l</span>
+            <span class="name-char" aria-hidden="true">a</span>
+          </div>
+          <div class="finale-ampersand" id="finale-ampersand" aria-hidden="true">&amp;</div>
+          <div class="finale-name finale-name-groom" id="finale-name-groom">
+            <span class="name-char" aria-hidden="true">O</span>
+            <span class="name-char" aria-hidden="true">m</span>
+            <span class="name-char" aria-hidden="true">a</span>
+            <span class="name-char" aria-hidden="true">r</span>
+          </div>
+        </div>
+
+        <!-- Decorative divider -->
+        <div class="finale-divider" id="finale-divider" aria-hidden="true">
+          <svg viewBox="0 0 400 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="20" y1="20" x2="160" y2="20" stroke="#c8973a" stroke-width="1" opacity="0.7"/>
+            <circle cx="200" cy="20" r="10" fill="#f0d060" opacity="0.9"/>
+            <polygon points="200,10 204,18 213,18 206,23 209,32 200,27 191,32 194,23 187,18 196,18" fill="#fff8d0"/>
+            <line x1="240" y1="20" x2="380" y2="20" stroke="#c8973a" stroke-width="1" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <p class="finale-message" id="finale-message">
+          We can't wait to celebrate with you.
+        </p>
+
+        <p class="finale-date" id="finale-date">September 20, 2026</p>
+
+        <!-- Butterfly pair -->
+        <div class="finale-butterflies" id="finale-butterflies" aria-hidden="true">
+          <div class="finale-butterfly finale-butterfly-left"></div>
+          <div class="finale-butterfly finale-butterfly-right"></div>
+        </div>
+
+        <!-- Share / Save -->
+        <div class="finale-actions" id="finale-actions">
+          <button class="finale-btn" id="finale-save-btn">
+            <span class="btn-glow"></span>
+            ♡ Save the Date
+          </button>
+          <button class="finale-btn finale-btn-secondary" id="finale-share-btn">
+            ↗ Share
+          </button>
+        </div>
+
+      </div><!-- /.finale-content -->
+
+      <!-- RSVP Modal (triggered from either button) -->
+      <div class="rsvp-modal" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
+        <div class="rsvp-modal-backdrop"></div>
+        <div class="rsvp-modal-inner">
+          <button class="rsvp-modal-close" id="rsvp-modal-close" aria-label="Close RSVP">✕</button>
+          <div class="rsvp-modal-header">
+            <h2 class="rsvp-modal-title" id="rsvp-modal-title">RSVP</h2>
+            <p class="rsvp-modal-subtitle">Confirm your attendance</p>
+          </div>
+          <form class="rsvp-form" id="rsvp-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-name">Full Name</label>
+              <input class="form-input" id="rsvp-name" name="name" type="text" placeholder="Your name" required autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-email">Email</label>
+              <input class="form-input" id="rsvp-email" name="email" type="email" placeholder="your@email.com" required autocomplete="email"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-guests">Number of guests</label>
+              <select class="form-select" id="rsvp-guests" name="guests">
+                <option value="1">Just me</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </div>
+            <div class="form-group form-group-radio">
+              <label class="form-label">Attendance</label>
+              <div class="radio-wrap">
+                <label class="radio-label"><input type="radio" name="attendance" value="yes" checked/><span class="radio-custom"></span> Joyfully attending</label>
+                <label class="radio-label"><input type="radio" name="attendance" value="no"/><span class="radio-custom"></span> Unable to attend</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-message">A message for the couple (optional)</label>
+              <textarea class="form-textarea" id="rsvp-message" name="message" rows="3" placeholder="Write your wishes here…"></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="rsvp-submit">
+              <span class="btn-glow"></span>
+              Send with Love ♡
+            </button>
+          </form>
+          <div class="rsvp-success" id="rsvp-success" hidden>
+            <div class="success-icon">✓</div>
+            <h3 class="success-title">Thank you!</h3>
+            <p class="success-message">We can't wait to celebrate with you. See you there! ♡</p>
+          </div>
+        </div>
+      </div><!-- /.rsvp-modal -->
+
+    </section><!-- /#page-finale -->
+
+  </main><!-- /#main-scroll -->
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TRANSITION OVERLAY (page transitions)
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="page-transition-overlay" id="page-transition-overlay" aria-hidden="true">
+    <canvas class="transition-canvas" id="transition-canvas"></canvas>
+    <div class="transition-light" id="transition-light"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════════════════════ -->
+  <script src="script.js" defer></script>
+</body>
+</html>
